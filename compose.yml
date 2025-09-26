@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  # lambda:
+  #   image: public.ecr.aws/lambda/go:1
+  #   container_name: lambda-shortener
+  #   volumes:
+  #     - ./app:/var/task
+  #   ports:
+  #     - "9000:8080"
+  #   command: ["main"]
+
+  redis:
+    image: redis:7
+    container_name: redis
+    ports:
+      - "6379:6379"

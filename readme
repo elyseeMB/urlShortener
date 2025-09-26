@@ -1,0 +1,3 @@
+# URL Shortener
+
+Un service de raccourcissement d'URLs développé en Go, déployable sur AWS Lambda.

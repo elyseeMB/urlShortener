@@ -1,0 +1,35 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+
+Globals:
+  Function:
+    MemorySize: 128
+    Architectures:
+      - x86_64
+    Handler: bootstrap
+    Runtime: go1.x
+    Timeout: 5
+    Tracing: Active
+
+Parameters:
+  UrlShortenerTable:
+    Type: String
+    Description: Url shortener Table
+    Default: ""
+
+Resources:
+  GenerateLinkFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: internal/adapters/functions/generate/
+      Environment:
+        Variables:
+          URL_SHORTENER_TABLE: !Ref UrlShortenerTable
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            Path: /generate
+            Method: GET
+    Metadata:
+      SkipBuild: true
