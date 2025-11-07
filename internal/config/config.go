@@ -16,7 +16,7 @@ func NewConfig() *AppConfig {
 	return &AppConfig{
 		DatabaseTable:  "UrlShortenerTable",
 		DriverName:     "sqlite",
-		DataSourceName: "/tmp/monbase.db",
+		DataSourceName: "./shortener_database.db",
 	}
 }
 

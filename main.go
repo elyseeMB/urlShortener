@@ -1,5 +1,6 @@
 package main
 
+/*
 import (
 	"context"
 	"encoding/json"
@@ -32,4 +33,4 @@ func main() {
 	http.HandleFunc("/short", handler)
 
 	log.Fatal(http.ListenAndServe(":8080", nil))
-}
+} */
